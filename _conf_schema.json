@@ -1,0 +1,123 @@
+{
+    "admin_qqs": {
+        "description": "管理员QQ",
+        "type": "string",
+        "hint": "填你自己的 QQ 号，多个用逗号分隔。只有这里填的号能用 /添加志愿、/志愿名单、/志愿通知、/志愿删除 等管理指令；留空则没人有管理权限",
+        "default": ""
+    },
+    "allowed_groups": {
+        "description": "允许报名的群",
+        "type": "list",
+        "hint": "留空 = 哪个群都不能报名。在群里发 /志愿授权 就能把当前群加进来",
+        "default": []
+    },
+    "activity_name": {
+        "description": "志愿名称（旧字段，仅首次迁移用）",
+        "type": "string",
+        "hint": "现在建志愿用群里的 /添加志愿 名称 天数 地点 [人数]，这里一般留空",
+        "default": ""
+    },
+    "activity_duration": {
+        "description": "每天时长（旧字段）",
+        "type": "string",
+        "default": ""
+    },
+    "activity_time": {
+        "description": "简介（旧字段）",
+        "type": "string",
+        "default": ""
+    },
+    "ok_text": {
+        "description": "报名成功文案",
+        "type": "text",
+        "hint": "可用变量：{nickname} {activity} {bot_qq} {joined}",
+        "default": "报名成功 ✓\n{activity}\n\n请加一下机器人好友（{bot_qq}），管理员整理好名单后会私信通知你后续安排。"
+    },
+    "already_text": {
+        "description": "重复报名提示",
+        "type": "text",
+        "default": "你已经报过这个志愿了，不用重复报名哦～"
+    },
+    "closed_text": {
+        "description": "没有志愿时的提示",
+        "type": "text",
+        "default": "现在还没有可以报名的志愿，等管理员发布通知。"
+    },
+    "notify_text": {
+        "description": "通知正文（后台默认，可被 /志愿通知 后面的文字覆盖）",
+        "type": "text",
+        "default": ""
+    },
+    "notify_image": {
+        "description": "通知图片",
+        "type": "file",
+        "file_types": [
+            "png",
+            "jpg",
+            "jpeg",
+            "gif",
+            "webp"
+        ],
+        "hint": "在这里上传要一起发出去的图片；也可以在群里给机器人发张图，用 /志愿通知图 直接发",
+        "default": []
+    },
+    "notify_interval": {
+        "description": "私信发送间隔（秒）",
+        "type": "float",
+        "hint": "太快容易被风控，建议 2 秒左右",
+        "default": 2.0
+    },
+    "notify_skip_done": {
+        "description": "跳过已通知成功的人",
+        "type": "bool",
+        "hint": "开启后重复发通知只发给上次失败/没发的人",
+        "default": true
+    },
+    "group_at_on_fail": {
+        "description": "私信失败后在群里@提醒",
+        "type": "bool",
+        "hint": "私信发不到的人，机器人在他报名的群里 @ 他，跟上通知内容",
+        "default": true
+    },
+    "publish_at_all": {
+        "description": "设置志愿后自动公告时@全体成员",
+        "type": "bool",
+        "hint": "每次 /添加志愿 成功后都会把公告发到群里；机器人是群管理员才能@全体，不是的话会自动去掉@再发一次",
+        "default": true
+    },
+    "at_trigger_notify": {
+        "description": "允许@机器人直接发通知",
+        "type": "bool",
+        "hint": "开启后：管理员在群里 @机器人 并带上图片（或发「通知 内容」），就直接把这条内容群发给全部报名者，不用再进后台。怕误发可以关掉。",
+        "default": true
+    },
+    "official_bot_qq": {
+        "description": "官方机器人 QQ 号",
+        "type": "string",
+        "hint": "官方机器人在群里显示的那个 QQ 号（不是 appid，也不是 openid）。填了以后「@官方机器人」识别更稳；留空则只按已连接的 qq_official 平台实例判断",
+        "default": ""
+    },
+    "official_button_card": {
+        "description": "官方机器人发按钮卡片",
+        "type": "bool",
+        "hint": "开启后：在群里 @官方机器人 说「志愿者」或「报名」，官方机器人回一张带「加入志愿/退出志愿/查看志愿」按钮的卡片。按钮用指令按钮（type=2），点一下客户端会替你在群里发 /志愿Xxx，业务由普通机器人处理，官方机器人不碰数据库。",
+        "default": true
+    },
+    "official_card_title": {
+        "description": "官方按钮卡片标题",
+        "type": "string",
+        "default": "志愿者报名"
+    },
+    "official_card_body": {
+        "description": "官方按钮卡片正文",
+        "type": "text",
+        "hint": "卡片正文，一行一条。按钮下方会自动附上「加入志愿 / 退出志愿 / 查看志愿」三个按钮",
+        "default": "点下面的按钮就能操作，不用手动输入指令。\n加入志愿：报名当前志愿\n退出志愿：撤掉自己的报名\n查看志愿：看可报名的志愿和人数"
+    },
+    "official_ignore_ids": {
+        "description": "官方线不响应的 openid",
+        "type": "list",
+        "hint": "填 openid（不是 QQ 号），这些人在群里说「志愿者」时官方机器人不发卡片。一般留空",
+        "default": []
+    }
+}

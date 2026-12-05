@@ -1,0 +1,10 @@
+name: astrbot_plugin_volunteer_signup
+display_name: 志愿者报名
+desc: "群内志愿者报名（官方机器人按钮驱动）：群里 @官方机器人 发「志愿者」弹出按钮卡片，点「加入/退出/查看志愿」由官方机器人直接执行并回卡片，不必手打指令、群里也不留用户消息。管理员额外有「创建志愿/志愿名单/报名明细/发通知/删除志愿」。创建志愿只需填 名称/日期/地点/人数/备注，天数自动推算，建完自动公告到群并 @全体；普通线仍可用 /志愿加入 等指令兜底，名单可导出 CSV，通知(文字+图片)私信发给报名者，失败自动在群里 @提醒。"
+version: v2.14.0
+author: NeverInk
+astrbot_version: ">=4.24"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+repo: https://github.com/Lifeyumo/astrbot_plugin_volunteer_signup
